@@ -96,6 +96,8 @@
 - [시스템 아키텍처](docs/architecture.md)
 - [자동화 파이프라인](docs/automation-pipeline.md)
 - [데이터 모델](docs/data-model.md)
+- [보험회사 마스터 목록 및 조사 기준](docs/insurer-master.md)
+- [보험회사 마스터 CSV](data/insurers.csv)
 - [기술 의사결정 기록](docs/adr/0001-collection-and-human-in-the-loop.md)
 
 ## 9. 범위 및 주의사항
