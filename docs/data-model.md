@@ -16,7 +16,7 @@
 ## 2. 핵심 엔터티
 
 ### insurers
-보험회사 마스터.
+보험회사 마스터. 프로젝트 초기 후보는 개인보험을 취급하는 생명보험사 22개와 손해보험사 17개다. SGI서울보증은 Housing Guarantee 도메인으로 분리하므로 이 테이블에 중복 등록하지 않는다.
 
 | 필드 | 설명 |
 |---|---|
@@ -29,6 +29,43 @@
 | effective_from / effective_to | 회사 정보 유효기간 |
 
 재보험사는 대상에서 제외한다. 외국계 보험사의 국내 지점 등 법적 형태는 공식 인허가 자료를 기준으로 별도 분류한다.
+
+### guarantee_providers
+HUG, HF, SGI 등 보증기관 마스터. 보험회사와 법적 성격이 다르므로 insurers와 분리한다.
+
+| 필드 | 설명 |
+|---|---|
+| provider_id | 내부 PK |
+| provider_type | PUBLIC_HOUSING_GUARANTEE / PUBLIC_HOUSING_FINANCE / PRIVATE_GUARANTEE_INSURER |
+| legal_name | 기관 또는 법인명 |
+| display_name | 표시명 |
+| official_homepage_url | 공식 홈페이지 |
+| status | ACTIVE / INACTIVE 등 |
+
+### guarantee_products
+전세보증 등 보증상품의 논리적 식별자.
+
+| 필드 | 설명 |
+|---|---|
+| guarantee_product_id | 내부 PK |
+| provider_id | 보증기관 FK |
+| product_name | 상품명 |
+| guarantee_type | 보증 유형 |
+| effective_from / effective_to | 상품 기준 유효기간 |
+
+### guarantee_documents
+보증규정, 상품설명서, 업무방법, 보증료 기준, 신청·이행 절차 등 보증 도메인 문서.
+
+| 필드 | 설명 |
+|---|---|
+| guarantee_document_id | 내부 PK |
+| provider_id | 보증기관 FK |
+| guarantee_product_id | 관련 보증상품 FK(선택) |
+| document_type | REGULATION / PRODUCT_GUIDE / FEE_STANDARD / CLAIM_PROCESS / NOTICE |
+| document_title | 문서명 |
+| source_url | 공식 원문 URL |
+| effective_from / effective_to | 문서 유효기간 |
+| version_hash | 문서 버전 식별자 |
 
 ### source_endpoints
 보험사별 공식 공시 출처 및 수집 설정.
@@ -208,3 +245,13 @@ insurers
 - 상품명 변경 및 상품코드 재사용 사례
 - 과거 약관 보존 기간과 공개 범위
 - 원천 데이터의 날짜·식별자 누락 처리
+
+
+## 5. 도메인 경계
+
+Insurance와 Guarantee는 공통 수집 실행·파일 저장·처리 이력 인프라를 재사용할 수 있지만, 제공기관·상품 엔터티와 문서 유형은 분리한다.
+
+- Insurance: insurers → products → product_terms → policy_documents → document_versions
+- Guarantee: guarantee_providers → guarantee_products → guarantee_documents
+
+보증 문서도 공통 파일 저장소 및 처리 이력과 연결할 수 있다. 단, 보증규정의 조항 구조를 보험약관 조항과 동일하다고 가정하지 않는다.
