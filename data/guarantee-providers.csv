@@ -1,0 +1,4 @@
+provider_id,provider_type,legal_name,display_name,official_homepage_url,product_domain,scope_status,source_checked_at,notes
+"GUARANTEE001","PUBLIC_HOUSING_GUARANTEE_INSTITUTION","주택도시보증공사","HUG","https://www.khug.or.kr","전세보증금반환보증","IN_SCOPE_CANDIDATE","2026-12-12","전세보증금반환보증 등 주거보증상품 및 관련 규정·업무자료 수집 대상"
+"GUARANTEE002","PUBLIC_HOUSING_FINANCE_INSTITUTION","한국주택금융공사","HF","https://www.hf.go.kr","전세지킴보증","IN_SCOPE_CANDIDATE","2026-12-12","전세지킴보증 등 주거보증상품 및 관련 규정·업무자료 수집 대상"
+"GUARANTEE003","PRIVATE_GUARANTEE_INSURANCE_COMPANY","서울보증보험(주)","SGI서울보증","https://www.sgic.co.kr","전세금보장신용보험","IN_SCOPE_CANDIDATE","2026-12-12","SGI는 법적으로 보험회사이나 프로젝트에서는 Housing Guarantee 제공기관으로 분류하며 insurers.csv에 중복 등록하지 않음"
