@@ -12,6 +12,7 @@ Financial Protection Intelligence
 +-- Insurance
 |   +-- Life Insurance
 |   +-- Non-Life Insurance
+|   +-- Personal Policy Analysis
 |
 +-- Guarantee
     +-- Housing Guarantee
@@ -39,6 +40,9 @@ Financial Protection Intelligence
 - 자동 다운로드가 어려운 출처는 변경을 감지해 알림을 보내고, 사람이 공식 홈페이지에서 받은 파일을 등록하면 후속 처리를 자동화합니다.
 - 원본 문서, 상품, 판매기간, 문서 버전과 유효기간의 관계를 보존합니다.
 - 문서를 구조화하고 검색 인덱스를 생성해 근거가 확인되는 RAG 응답을 제공합니다.
+
+- 개인 보험증권·가입설계서를 브라우저에서 열고 필요한 계약 정보만 추출하여 공개 약관과 결합 분석합니다.
+- 원본 PDF, 비밀번호 및 불필요한 개인 식별정보는 서버에 전송하지 않습니다.
 
 ## 3. 핵심 설계 원칙
 
@@ -71,6 +75,7 @@ Financial Protection Intelligence
 
 ## 5. 문서 및 데이터
 
+- [개인 보험계약 분석 및 개인정보 보호](docs/personal-policy-analysis.md)
 - [시스템 아키텍처](docs/architecture.md)
 - [자동화 파이프라인](docs/automation-pipeline.md)
 - [데이터 모델](docs/data-model.md)
@@ -82,15 +87,16 @@ Financial Protection Intelligence
 - [ADR-0001: 수집 및 사람 개입 정책](docs/adr/0001-collection-and-human-in-the-loop.md)
 - [ADR-0002: 도메인 분류](docs/adr/0002-domain-classification.md)
 
-## 6. 기술 스택 후보
+## 6. 기술 스택 (Airflow 확정, 나머지 후보)
 
 | 영역 | 후보 |
 |---|---|
 | Backend API | Python, FastAPI |
 | 수집 | Python Requests, BeautifulSoup |
-| 스케줄링·오케스트레이션 | Apache Airflow |
+| 스케줄링·오케스트레이션 | Apache Airflow (채택 확정) |
 | 관계형 메타데이터 | PostgreSQL |
 | 원본·파생 파일 | S3 호환 오브젝트 스토리지 |
+| 개인 PDF 로컬 처리 | PDF.js (검증 예정) |
 | PDF 처리 | PyMuPDF, pdfplumber 등 샘플 평가 후 선정 |
 | OCR | 문서 유형 검증 후 선정 |
 | 검색 | OpenSearch (키워드·벡터·Hybrid Search 검토) |
